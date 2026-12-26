@@ -8,6 +8,7 @@ trap 'rm -f "$tmp"' EXIT
   python adapter.py
   python next.py 8
   python voice_cases.py
+  python intent_test.py
   python check.py --audio
   bash test_session.sh access.py stop_test.py browser_test.py
 } | tee "$tmp"

@@ -3,6 +3,7 @@
 from datetime import datetime, timezone, timedelta
 from zoneinfo import ZoneInfo
 import re
+from intents import classify
 
 WELCOME = "Welcome to Paper Line, an automated guide to ICML 2027 main papers. Ask about deadlines, preparation, or time zones."
 UNKNOWN = "I don't know that from my ICML 2027 notes. Please check the official call for papers."
@@ -99,7 +100,22 @@ class Guide:
             """i me my we our a the and or are is s what when how do does can you tell please remind give should have to that this it those about for of on at by in as now convert from into both first second icml 2027 main track conference paper papers full abstract abstracts manuscript pdf complete submission submissions submit date dates deadline deadlines time times zone zones due versus vs difference between prepare need bring checklist ready include required format pages materials requirements anonymize anonymized source verify reference new york eastern est et beijing shanghai china utc cst los angeles pacific pst pt anywhere earth aoe""".split()
         )
         if set(q.split()) - allowed:
-            return UNKNOWN
+            intent = classify(topic)
+            if intent == "repeat":
+                return self.previous
+            if intent == "gap":
+                days = (self.deadline("Full paper") - self.deadline("Abstract")).days
+                return (
+                    f"The full paper is due {days} days after the abstract. "
+                    + self.answer("both deadlines")
+                )
+            canonical = {
+                "checklist": "checklist",
+                "deadline": "deadline",
+                "portal": "where do i submit",
+                "source": "source",
+            }.get(intent)
+            return self.answer(canonical) if canonical else UNKNOWN
         if has("source|verify|reference"):
             return "See the ICML 2027 Call for Papers on I C M L dot C C, under Important Dates and Policies. My notes are from December 21, 2026."
         abstract, full = has("abstracts?"), has("full|manuscript|pdf")

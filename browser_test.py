@@ -49,6 +49,7 @@ with tempfile.TemporaryDirectory() as folder, sync_playwright() as p:
         ("New York", "January 15, 2027 at 06:59 AM"),
         ("Full paper", "January 23"),
         ("What should I prepare", "anonymized"),
+        ("How many days apart", "8 days"),
         ("Fees", "don't know"),
     ]:
         if action:

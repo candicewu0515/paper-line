@@ -139,7 +139,7 @@ def recognize(data):
         "questions",
         """#JSGF V1.0;
     grammar questions;
-    public <request> = [what are the] deadlines | [when is the] (abstract | full paper) [due] | what should i prepare | new york | beijing | repeat | both | source | fees | los angeles | pacific time | eastern time | what are both deadlines | say that again | paper deadline;
+    public <request> = [what are the] deadlines | [when is the] (abstract | full paper) [due] | what should i prepare | new york | beijing | repeat | both | source | fees | los angeles | pacific time | eastern time | what are both deadlines | say that again | paper deadline | how many days apart | which submission portal;
     """,
     )
     decoder.activate_search("questions")

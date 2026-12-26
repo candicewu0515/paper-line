@@ -69,6 +69,26 @@ async def integration():
             assert (
                 ans["type"] == "text" and ans["last"] and "January 14" in ans["token"]
             )
+            for utterance, fragment in [
+                ("New York", "January 15"),
+                ("how many days apart", "8 days"),
+                ("which portal do I use to submit", "OpenReview"),
+                ("when is the workshop cutoff", UNKNOWN),
+            ]:
+                await ws.send_json(
+                    dict(type="prompt", voicePrompt=utterance, last=True)
+                )
+                response = await ws.receive_json(timeout=3)
+                assert set(response) == {"type", "token", "last"}
+                assert fragment in response["token"]
+                if fragment == "8 days":
+                    assert (
+                        "January 23" in response["token"]
+                        and "New York" in response["token"]
+                    )
+            print(
+                "PASS signed fixture through intent model, calendar, portal and unknown"
+            )
     print("PASS simulated signed webhook, TwiML, WebSocket and rejection checks")
 
 
@@ -93,6 +113,8 @@ if __name__ == "__main__":
             "when is the abstract due",
             "new york",
             "what should i prepare",
+            "how many days apart",
+            "which submission portal",
         ]:
             assert recognize(audio(s)) == s
             print("PASS synthetic speech:", s)

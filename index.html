@@ -121,7 +121,7 @@ call.onclick=()=>{
  ws.onclose=()=>{mic.classList.remove('live');releaseMic();toggle(false);ws=null;quiet();call.textContent='Start demo';state.textContent='Disconnected · Start again for a fresh session'}
 }
 document.querySelector('form').onsubmit=e=>{e.preventDefault();if(!q.value.trim()||ws?.readyState!==1)return;quiet();line(q.value,true);ws.send(JSON.stringify({type:'prompt',voicePrompt:q.value,last:true}));q.value=''}
-for(let s of ['Deadlines','Abstract','Full paper','New York','Beijing','Los Angeles','UTC','What should I prepare','Source','Fees']){
+for(let s of ['Deadlines','Abstract','Full paper','New York','Beijing','Los Angeles','UTC','How many days apart','What should I prepare','Source','Fees']){
  let b=document.createElement('button');b.textContent=s;b.disabled=true;b.onclick=()=>{q.value=s;document.querySelector('form').requestSubmit()};$('chips').append(b)
 }
 mic.onclick=async()=>{
