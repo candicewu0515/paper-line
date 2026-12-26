@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paper Line · ICML 2027</title>
+<style>
+:root{--pine:#10463e;--ink:#123d36;--light:#eaf1ec;--gold:#ffd572;--leaf:#c7f2ae}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:17px/1.45 "DM Sans",system-ui,sans-serif;background:#f4f3ed}
+main{max-width:1260px;width:94%;margin:0 auto}
+header,.row,footer,form{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{height:90px}
+.brand{font:normal 36px/1 "Fraunces",Georgia,serif;letter-spacing:-1px;display:flex;align-items:center;gap:12px}
+svg{display:block}
+small{font:bold 13px/1.5 "DM Sans",system-ui;letter-spacing:1.7px;text-transform:uppercase}
+.tag{color:#49665e;display:flex;align-items:center;gap:9px;font-size:15px}
+.tag:before{content:"";background:#456f62;width:9px;height:9px;border-radius:50%}
+.grid{display:grid;grid-template-columns:36% 1fr;border-radius:24px;overflow:hidden;background:white;box-shadow:0 12px 45px #153f3310}
+article{background:var(--pine);color:white;display:flex;flex-direction:column;justify-content:space-between;padding:34px;gap:22px}
+article small{color:var(--leaf)}
+h1{font:normal clamp(42px,4vw,60px)/1.06 "Fraunces",Georgia,serif;margin:18px 0 12px;letter-spacing:-1.5px}
+article .intro{font-size:18px;color:#d6eae3;max-width:34ch}
+article .row{margin-top:12px}
+.dates{border-top:1px solid #ffffff4d;padding:16px 0}
+.date{font-size:21px;font-variant-numeric:tabular-nums;color:var(--gold);font-weight:600}
+#zone{font-size:14px;letter-spacing:1.1px;text-transform:uppercase;color:var(--leaf);font-weight:600}
+.active{font-weight:bold}
+.active:before{content:"› ";color:var(--gold)}
+button,input{font:inherit;border-radius:14px;border:1px solid #ccd9d3;color:inherit;background:white;min-width:0;padding:10px 15px}
+button{cursor:pointer;min-height:46px;font-weight:600}
+button:disabled{opacity:.55;cursor:default}
+button:not(:disabled):hover{background:#e8f8dc;color:var(--pine)}
+button:focus-visible,input:focus-visible{outline:3px solid #cf8624;outline-offset:1px}
+#call,form button{background:var(--gold);border:none;color:#153c34}
+#call{font-size:19px;min-height:54px;width:100%}
+section{padding:26px 32px;min-width:0;display:flex;flex-direction:column;gap:14px}
+#state{color:#355e54;font-size:16px}
+label{font-size:15px;white-space:nowrap}input[type=checkbox]{accent-color:var(--pine)}
+#log{height:clamp(270px,36vh,480px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;mask-image:linear-gradient(transparent,black 16px);padding:18px 5px 0 0;flex-grow:1}
+p{border-radius:18px 18px 18px 4px;padding:13px 17px;font-size:19px;margin:0 0 12px;max-width:90%;width:fit-content;overflow-wrap:anywhere;background:var(--light)}
+p.me{background:var(--pine);color:white;margin-left:auto;border-radius:18px 18px 4px 18px}
+#chips{display:flex;flex-wrap:wrap;gap:7px}
+#chips button{font-size:15px;padding:7px 12px;border-radius:24px;min-height:44px}
+#chips button[aria-pressed=true]{background:var(--leaf);border-color:transparent}
+#q{flex:1;min-width:60px}
+#mic{background:var(--pine);color:white;border-color:transparent}
+#mic.live{background:#a13922}button:active{transform:scale(.97)}
+#instructions{font-size:14px;color:#48665d}
+footer{font-size:14px;color:#46645d;margin:18px 0;flex-wrap:wrap}
+a{color:inherit}
+@media(max-width:940px){
+main{max-width:740px}header{height:72px}.grid{grid-template-columns:1fr}article{padding:18px;gap:10px}
+h1{font-size:31px;margin:4px 0}.intro{display:none}.dates{padding:8px 0 0}.date{font-size:17px}
+article .row{margin-top:4px}section{padding:16px;gap:10px}p{font-size:17px}#log{height:29vh;min-height:170px}
+.brand{font-size:25px;gap:6px}.brand svg{width:28px}.tag{font-size:12px;max-width:43%;line-height:1.2}
+#call{min-height:46px;font-size:16px}#state{font-size:14px}form{flex-wrap:wrap;gap:6px}form button{font-size:15px;padding:9px}
+#chips button{font-size:14px;padding:5px 10px}#q{font-size:16px;padding:10px}
+}
+</style>
+<main>
+<header><div class=brand><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#10463e"/><path d="M8 18v4m6-9v14m6-20v26m6-20v14m6-9v4" stroke="#ffd572" stroke-width="3" stroke-linecap="round"/></svg>Paper Line</div>
+<div class=tag>Local simulation · No phone call</div></header>
+<div class=grid>
+<article><div><small>ICML 2027 &nbsp; / &nbsp; Main track</small>
+<h1>Two deadlines.<br>One question.</h1>
+<div class=intro>Ask when to submit, switch time zones or check what goes in your paper.</div></div>
+<div class=dates><div id=zone>Anywhere on Earth</div>
+<div class=row><span id=stage0>Abstract</span><span class=date id=date0>Jan 14 · 11:59 PM</span></div>
+<div class=row><span id=stage1>Full paper</span><span class=date id=date1>Jan 22 · 11:59 PM</span></div></div>
+<button id=call>Start demo</button>
+</article>
+<section>
+<div class=row><span id=state role=status>Ready for a question</span><label><input id=speak type=checkbox checked> Read aloud</label></div>
+<div id=log role=log aria-label="Conversation" tabindex="0"><p>Start the demo, then try “When is the abstract due?”</p></div>
+<nav id=chips aria-label="Quick questions"></nav>
+<form><button type=button id=mic aria-describedby=instructions>Record 4s</button><input id=q aria-label="Question" maxlength=500 placeholder="Ask a question…" required><button>Ask</button></form>
+<div id=instructions>Say a shortcut, check the transcript, then press Ask. Audio stays on this computer.</div>
+</section></div>
+<footer><span>Independent guide &nbsp; · &nbsp; Source checked 21 Dec 2026</span><a href="https://icml.cc/Conferences/2027/CallForPapers" target=_blank rel=noopener>Official call for papers ↗</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id), log=$('log'), q=$('q'), state=$('state'), mic=$('mic'), call=$('call'), synth=window.speechSynthesis;
+let ws,activeStream;
+function releaseMic(){
+ activeStream?.getTracks().forEach(track=>track.stop());
+ activeStream=null
+}
+ const player=new Audio(); function quiet(){player.pause();synth?.cancel()}
+function line(s,mine=false){
+ let p=document.createElement('p');p.textContent=s;if(mine)p.className='me';log.append(p);log.scrollTop=log.scrollHeight;log.style.maskImage=log.scrollTop>0?'linear-gradient(transparent,black 28px)':'none';
+ if(!mine&&$('speak').checked){
+ const v=synth?.getVoices().find(v=>v.localService&&v.lang.startsWith('en'));
+ if(!v){ws.send(JSON.stringify({type:'speak'}));return}
+ const u=new SpeechSynthesisUtterance(s);u.voice=v;synth.cancel();synth.speak(u)
+ }
+}
+function toggle(on){for(let e of document.querySelectorAll('section button,input#q'))e.disabled=!on}
+toggle(false);synth?.getVoices();
+$('speak').onchange=()=>quiet();
+call.onclick=()=>{
+ if(ws){releaseMic();toggle(false);quiet();ws.close();return}
+ log.replaceChildren();q.value='';call.textContent='End demo';state.textContent='Connecting…';
+ ws=new WebSocket('ws://'+location.host+'/relay');
+ ws.onopen=()=>{ws.send(JSON.stringify({type:'setup',direction:'inbound'}));toggle(true);state.textContent='Connected · Local simulation'};
+ ws.onmessage=e=>{
+ if(e.data instanceof Blob){
+ if(!$('speak').checked||mic.disabled)return;
+ URL.revokeObjectURL(player.src);player.src=URL.createObjectURL(new Blob([e.data],{type:'audio/wav'}));
+ player.play().catch(()=>state.textContent='Playback unavailable');return}
+ let m=JSON.parse(e.data);
+ if(m.calendar){
+    $('zone').textContent=m.zone;
+    m.calendar.forEach((item,i)=>{
+       $('date'+i).textContent=item.date;
+       $('stage'+i).classList.toggle('active',item.focus);
+    });
+    for (const button of $('chips').children) button.setAttribute('aria-pressed',String(button.textContent===log.lastElementChild?.textContent));
+    state.textContent='Connected · Local simulation'
+ }
+ if(m.type==='silent'){state.textContent='Text only · No local voice';return}
+ if(m.type==='heard'){q.value=m.text;state.textContent=m.text?'Review the transcript and press Ask':'No match · Try a shortcut';q.focus()}else line(m.token)};
+ ws.onclose=()=>{mic.classList.remove('live');releaseMic();toggle(false);ws=null;quiet();call.textContent='Start demo';state.textContent='Disconnected · Start again for a fresh session'}
+}
+document.querySelector('form').onsubmit=e=>{e.preventDefault();if(!q.value.trim()||ws?.readyState!==1)return;quiet();line(q.value,true);ws.send(JSON.stringify({type:'prompt',voicePrompt:q.value,last:true}));q.value=''}
+for(let s of ['Deadlines','Abstract','Full paper','New York','Beijing','Los Angeles','UTC','What should I prepare','Source','Fees']){
+ let b=document.createElement('button');b.textContent=s;b.disabled=true;b.onclick=()=>{q.value=s;document.querySelector('form').requestSubmit()};$('chips').append(b)
+}
+mic.onclick=async()=>{
+ const session=ws;let stream;mic.disabled=true;quiet();
+ try{
+ stream=await navigator.mediaDevices.getUserMedia({audio:true});
+ if(session!==ws||session.readyState!==WebSocket.OPEN)return;
+ activeStream=stream;
+ const recorder=new MediaRecorder(stream),parts=[];
+ recorder.ondataavailable=e=>parts.push(e.data);
+ const done=new Promise(resolve=>recorder.onstop=resolve);
+ state.textContent='Listening for four seconds…';recorder.start();mic.classList.add('live');
+ await new Promise(r=>setTimeout(r,4000));if(session!==ws||activeStream!==stream)return;
+ recorder.stop();await done;
+ const ctx=new OfflineAudioContext(1,64000,16000);
+ const buf=await ctx.decodeAudioData(await new Blob(parts).arrayBuffer());
+ const samples=buf.getChannelData(0).slice(0,64000);
+ if(session===ws&&session.readyState===1)session.send(Int16Array.from(samples,x=>32767*Math.max(-1,Math.min(1,x))))
+ }catch{if(session===ws)state.textContent='Microphone unavailable · Type instead'}
+ finally{if(activeStream===stream)activeStream=null;stream?.getTracks().forEach(t=>t.stop());if(ws===session){mic.classList.remove('live');mic.disabled=false}}
+}
+</script></html>
